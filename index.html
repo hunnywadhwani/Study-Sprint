@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySprint — Smart Study Planner</title>
+    <meta
+      name="description"
+      content="Plan Smart. Study Better. Grow Every Day. A responsive, offline-ready study planner with session logging, filtering, weekly goals, analytics, smart alerts, focus timer, and exam countdowns."
+    />
+    <meta property="og:title" content="StudySprint — Smart Study Planner" />
+    <meta
+      property="og:description"
+      content="Plan Smart. Study Better. Grow Every Day. Track study sessions, weekly targets, subject analytics, and smart revision reminders right in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <!-- Desktop Sidebar Navigation -->
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">StudySprint</div>
+            <div class="brand-tagline">Plan Smart. Study Better.</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Sections">
+          <button type="button" class="nav-item is-active" data-nav="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13" />
+              <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none" />
+              <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none" />
+              <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Study History</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <path d="M7 16v-4M12 16V8M17 16v-6" />
+            </svg>
+            <span>Analytics</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 2.5" />
+              <path d="M9 2h6M12 2v3" />
+            </svg>
+            <span>Study Tools</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="streak-mini" aria-live="polite">
+            <div class="streak-mini-label">Study streak</div>
+            <div class="streak-mini-value">
+              <span id="sidebar-streak-current" class="tabular">0 days</span>
+              <span id="sidebar-streak-best" class="streak-mini-best tabular">Best 0</span>
+            </div>
+          </div>
+
+          <button type="button" class="sidebar-theme-btn" id="sidebar-theme-toggle" aria-label="Toggle light or dark theme">
+            <span class="sidebar-theme-left">
+              <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+              </svg>
+              <span id="sidebar-theme-label">Dark mode</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Top Bar (non-sticky so fixed UI stays well below 15% height) -->
+      <div class="mobile-header-wrapper" style="display: contents;">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+          <header class="mobile-header">
+            <div class="mobile-brand">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                </svg>
+              </div>
+              <span class="brand-name">StudySprint</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-open-session-modal>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Add</span>
+            </button>
+          </header>
+
+          <!-- Main Content Workspace -->
+          <main id="main-content" class="main-workspace">
+            <div class="workspace-inner">
+              <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+              <section id="view-dashboard" class="view-panel is-active" aria-labelledby="dashboard-greeting">
+                <div class="page-header">
+                  <div class="page-header-copy">
+                    <div class="header-meta">
+                      <span id="dashboard-date">Today</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Plan Smart. Study Better. Grow Every Day.</span>
+                    </div>
+                    <h1 id="dashboard-greeting" class="page-title">Welcome back</h1>
+                    <p id="dashboard-motivation" class="page-subtitle">
+                      Log a focused session to keep your weekly momentum moving forward.
+                    </p>
+                  </div>
+                  <div class="page-actions">
+                    <button type="button" class="btn btn-primary" data-open-session-modal>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                      <span>Add Study Session</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- First-Time Welcome Banner (shown only when 0 records exist) -->
+                <div id="welcome-banner" class="welcome-banner" hidden>
+                  <div class="welcome-copy">
+                    <h2 class="welcome-title">Start tracking your study progress</h2>
+                    <p class="welcome-desc">
+                      StudySprint stores all your sessions privately in your browser's LocalStorage. Add your first study session to unlock weekly goal tracking, subject charts, confidence insights, and smart revision reminders—or explore with clearly labeled fictional sample data.
+                    </p>
+                  </div>
+                  <div class="welcome-actions">
+                    <button type="button" class="btn btn-primary" data-open-session-modal>Add First Session</button>
+                    <button type="button" class="btn btn-secondary" id="welcome-load-demo">Load Demo Data</button>
+                  </div>
+                </div>
+
+                <!-- 4 KPI Overview Cards -->
+                <div class="kpi-grid" aria-label="Last 7 days overview">
+                  <article class="kpi-card">
+                    <div class="kpi-top">
+                      <span class="kpi-label">Total Study Hours</span>
+                      <span class="kpi-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="M12 7v5l3 2" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div id="kpi-total-hours" class="kpi-value">0 hr</div>
+                    <div id="kpi-total-hours-detail" class="kpi-detail tabular">Last 7 calendar days</div>
+                  </article>
+
+                  <article class="kpi-card">
+                    <div class="kpi-top">
+                      <span class="kpi-label">Study Sessions</span>
+                      <span class="kpi-icon is-blue" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div id="kpi-sessions-count" class="kpi-value">0</div>
+                    <div id="kpi-sessions-detail" class="kpi-detail tabular">In the last 7 days</div>
+                  </article>
+
+                  <article class="kpi-card">
+                    <div class="kpi-top">
+                      <span class="kpi-label">Average Confidence</span>
+                      <span class="kpi-icon is-green" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div id="kpi-avg-confidence" class="kpi-value">—</div>
+                    <div id="kpi-confidence-detail" class="kpi-detail">No sessions recorded yet</div>
+                  </article>
+
+                  <article class="kpi-card">
+                    <div class="kpi-top">
+                      <span class="kpi-label">Weekly Goal</span>
+                      <span class="kpi-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="9" />
+                          <circle cx="12" cy="12" r="5" />
+                          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div id="kpi-goal-percent" class="kpi-value">0%</div>
+                    <div id="kpi-goal-detail" class="kpi-detail tabular">0 hr of 10 hr target</div>
+                  </article>
+                </div>
+
+                <!-- Weekly Goal + Smart Alerts Preview -->
+                <div class="dashboard-grid">
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Weekly Goal Progress</h2>
+                        <p class="card-subtitle">Rolling 7-day total including today</p>
+                      </div>
+                      <button type="button" class="text-link-btn" data-nav-jump="analytics">View analytics</button>
+                    </div>
+
+                    <div class="goal-stats-row">
+                      <div>
+                        <span id="dash-goal-current" class="goal-primary">0 hr</span>
+                        <span id="dash-goal-target" class="goal-primary-unit">/ 10 hr target</span>
+                      </div>
+                      <span id="dash-goal-pct" class="goal-pct">0%</span>
+                    </div>
+
+                    <div class="progress-track" role="progressbar" aria-label="Weekly study goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dash-goal-progressbar">
+                      <div class="progress-fill" id="dash-goal-fill"></div>
+                    </div>
+
+                    <div class="goal-meta-row">
+                      <span id="dash-goal-remaining" class="tabular">10 hours remaining</span>
+                      <span id="dash-streak-inline" class="tabular">Current streak: 0 days</span>
+                    </div>
+                  </article>
+
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Smart Alerts</h2>
+                        <p class="card-subtitle">Calculated live from your study dates and goal</p>
+                      </div>
+                      <button type="button" class="text-link-btn" data-nav-jump="analytics">All insights</button>
+                    </div>
+                    <div id="dash-alerts-container" class="alert-list"></div>
+                  </article>
+                </div>
+
+                <!-- Subject Chart Preview + Recent Activity -->
+                <div class="dashboard-grid">
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Study Time by Subject</h2>
+                        <p class="card-subtitle">Last 7 calendar days</p>
+                      </div>
+                      <button type="button" class="text-link-btn" data-nav-jump="analytics">Full breakdown</button>
+                    </div>
+                    <div id="dash-subject-chart"></div>
+                  </article>
+
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Recent Activity</h2>
+                        <p class="card-subtitle">Your latest saved sessions</p>
+                      </div>
+                      <button type="button" class="text-link-btn" data-nav-jump="history">See all history</button>
+                    </div>
+                    <div id="dash-recent-list"></div>
+                  </article>
+                </div>
+              </section>
+
+              <!-- ==================== VIEW 2: STUDY HISTORY ==================== -->
+              <section id="view-history" class="view-panel" aria-labelledby="history-heading">
+                <div class="page-header">
+                  <div class="page-header-copy">
+                    <div class="header-meta">
+                      <span>Saved Records</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Sorted newest first</span>
+                    </div>
+                    <h1 id="history-heading" class="page-title">Study History</h1>
+                    <p class="page-subtitle">
+                      Search, filter, edit, or remove any study session. All changes persist automatically in your browser.
+                    </p>
+                  </div>
+                  <div class="page-actions">
+                    <button type="button" class="btn btn-primary" data-open-session-modal>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                      <span>Add Study Session</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="surface-card">
+                  <!-- F4 Filters -->
+                  <div class="filter-bar" role="search" aria-label="Filter study history">
+                    <div class="field-group filter-search-group">
+                      <label class="field-label" for="filter-search">Search subject or topic</label>
+                      <div class="search-input-wrap">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="11" cy="11" r="7" />
+                          <path d="M20 20l-3.5-3.5" />
+                        </svg>
+                        <input
+                          type="search"
+                          id="filter-search"
+                          class="input-control"
+                          placeholder="e.g. Algebra, Physics..."
+                          autocomplete="off"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="filter-subject">Subject</label>
+                      <select id="filter-subject" class="select-control">
+                        <option value="">All subjects</option>
+                      </select>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="filter-start-date">Start date</label>
+                      <input type="date" id="filter-start-date" class="input-control" />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="filter-end-date">End date</label>
+                      <input type="date" id="filter-end-date" class="input-control" />
+                    </div>
+
+                    <div class="filter-clear-group">
+                      <button type="button" id="filter-clear-btn" class="btn btn-secondary">Clear filters</button>
+                    </div>
+                  </div>
+
+                  <div class="filter-summary-bar">
+                    <span id="history-match-count" class="tabular" aria-live="polite">0 sessions</span>
+                    <span id="history-filter-warning" class="filter-warning" hidden></span>
+                    <span id="history-filtered-duration" class="tabular"></span>
+                  </div>
+
+                  <!-- Desktop Table -->
+                  <div id="history-desktop-wrap" class="desktop-table-wrap table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Date</th>
+                          <th scope="col">Subject</th>
+                          <th scope="col">Topic</th>
+                          <th scope="col" class="is-right">Duration</th>
+                          <th scope="col">Confidence</th>
+                          <th scope="col" class="is-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="history-table-body"></tbody>
+                    </table>
+                  </div>
+
+                  <!-- Mobile Stacked List -->
+                  <div id="history-mobile-list" class="history-mobile-list"></div>
+
+                  <!-- Empty / No Match Container -->
+                  <div id="history-empty-container"></div>
+                </div>
+              </section>
+
+              <!-- ==================== VIEW 3: ANALYTICS ==================== -->
+              <section id="view-analytics" class="view-panel" aria-labelledby="analytics-heading">
+                <div class="page-header">
+                  <div class="page-header-copy">
+                    <div class="header-meta">
+                      <span>Goals & Insights</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Transparent local calculations</span>
+                    </div>
+                    <h1 id="analytics-heading" class="page-title">Analytics & Smart Insights</h1>
+                    <p class="page-subtitle">
+                      Monitor your rolling weekly target, compare subject effort, identify your weakest subject, and review live revision reminders.
+                    </p>
+                  </div>
+                  <div class="page-actions">
+                    <button type="button" class="btn btn-primary" data-open-session-modal>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                      <span>Add Study Session</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Weekly Goal Card with Inline Editor -->
+                <article class="surface-card" style="margin-bottom: 24px;">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Weekly Study Goal</h2>
+                      <p class="card-subtitle">Sum of study minutes across today and the 6 preceding calendar dates, divided by 60</p>
+                    </div>
+                    <span id="analytics-goal-status" class="goal-pct">0%</span>
+                  </div>
+
+                  <div class="goal-stats-row">
+                    <div>
+                      <span id="analytics-goal-current" class="goal-primary">0 hr</span>
+                      <span id="analytics-goal-target" class="goal-primary-unit">/ 10 hr target</span>
+                    </div>
+                    <span id="analytics-goal-remaining" class="insight-label tabular">10 hours remaining</span>
+                  </div>
+
+                  <div class="progress-track" role="progressbar" aria-label="Weekly study goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="analytics-goal-progressbar">
+                    <div class="progress-fill" id="analytics-goal-fill"></div>
+                  </div>
+
+                  <form id="analytics-goal-form" class="goal-inline-editor" novalidate>
+                    <label for="analytics-goal-input">Weekly target (hours):</label>
+                    <input
+                      type="number"
+                      id="analytics-goal-input"
+                      class="goal-inline-input"
+                      min="0.5"
+                      max="168"
+                      step="0.5"
+                      value="10"
+                    />
+                    <button type="submit" class="btn btn-secondary btn-sm">Update target</button>
+                    <span id="analytics-goal-error" class="field-error" role="alert"></span>
+                  </form>
+                </article>
+
+                <!-- Subject Chart + Weakest Subject -->
+                <div class="analytics-grid">
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Subject-wise Study Time</h2>
+                        <p class="card-subtitle">Rolling last 7 calendar days</p>
+                      </div>
+                    </div>
+                    <div id="analytics-subject-chart"></div>
+                  </article>
+
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Weakest Subject Spotlight</h2>
+                        <p class="card-subtitle">Lowest average confidence across recorded sessions</p>
+                      </div>
+                    </div>
+                    <div id="analytics-weakest-subject"></div>
+                  </article>
+                </div>
+
+                <!-- Daily Activity SVG Column Chart + Study Highlights -->
+                <div class="analytics-grid">
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Daily Study Activity</h2>
+                        <p class="card-subtitle">Minutes logged per day over the last 7 days</p>
+                      </div>
+                    </div>
+                    <div id="analytics-daily-chart" class="daily-chart-wrap"></div>
+                  </article>
+
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Key Insights</h2>
+                        <p class="card-subtitle">Derived strictly from your saved entries</p>
+                      </div>
+                    </div>
+                    <div id="analytics-insights-rows" class="insight-rows"></div>
+                  </article>
+                </div>
+
+                <!-- Full Smart Alerts Panel (F6) -->
+                <article class="surface-card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Smart Alerts & Revision Reminders</h2>
+                      <p class="card-subtitle">
+                        Flags previously studied subjects inactive for 3 or more complete calendar days and tracks your rolling weekly goal pace
+                      </p>
+                    </div>
+                  </div>
+                  <div id="analytics-alerts-container" class="alert-list"></div>
+                </article>
+              </section>
+
+              <!-- ==================== VIEW 4: STUDY TOOLS (BONUS) ==================== -->
+              <section id="view-tools" class="view-panel" aria-labelledby="tools-heading">
+                <div class="page-header">
+                  <div class="page-header-copy">
+                    <div class="header-meta">
+                      <span>Focus & Planning</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Works offline without external services</span>
+                    </div>
+                    <h1 id="tools-heading" class="page-title">Study Tools</h1>
+                    <p class="page-subtitle">
+                      Stay focused with a built-in Pomodoro timer, count down to upcoming exams, and review rule-based study guidance.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="tools-grid">
+                  <!-- Focus Timer -->
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Focus Timer</h2>
+                        <p class="card-subtitle">25-minute focus sprint or short recovery break</p>
+                      </div>
+                    </div>
+                    <div class="timer-card-body">
+                      <div class="segmented-control" role="tablist" aria-label="Timer mode">
+                        <button type="button" class="seg-btn is-active" data-timer-mode="focus" role="tab" aria-selected="true">
+                          Focus 25m
+                        </button>
+                        <button type="button" class="seg-btn" data-timer-mode="short" role="tab" aria-selected="false">
+                          Short Break 5m
+                        </button>
+                      </div>
+
+                      <div class="timer-ring-wrap" aria-live="off">
+                        <svg class="timer-svg" viewBox="0 0 200 200" aria-hidden="true">
+                          <circle class="timer-track" cx="100" cy="100" r="88" />
+                          <circle id="timer-progress-circle" class="timer-progress" cx="100" cy="100" r="88" />
+                        </svg>
+                        <div class="timer-readout">
+                          <div id="timer-clock" class="timer-clock">25:00</div>
+                          <div id="timer-phase-label" class="timer-phase">Ready to focus</div>
+                        </div>
+                      </div>
+
+                      <div class="timer-controls">
+                        <button type="button" id="timer-start-pause" class="btn btn-primary">Start</button>
+                        <button type="button" id="timer-reset" class="btn btn-secondary">Reset</button>
+                        <button type="button" id="timer-log-session" class="btn btn-ghost" hidden>Log 25 min</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Exam Countdown -->
+                  <article class="surface-card">
+                    <div class="card-header">
+                      <div>
+                        <h2 class="card-title">Exam Countdown</h2>
+                        <p class="card-subtitle">Track upcoming exams and days remaining</p>
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-sm" id="open-exam-modal-btn">Add exam</button>
+                    </div>
+                    <div id="exam-list-container"></div>
+                  </article>
+                </div>
+
+                <!-- Rule-Based Study Coach -->
+                <article class="surface-card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Study Coach Recommendations</h2>
+                      <p class="card-subtitle">
+                        Rule-based guidance calculated locally from your logged sessions, confidence ratings, and exam dates — not an AI model.
+                      </p>
+                    </div>
+                  </div>
+                  <div id="study-coach-container"></div>
+                </article>
+              </section>
+
+              <!-- ==================== VIEW 5: SETTINGS ==================== -->
+              <section id="view-settings" class="view-panel" aria-labelledby="settings-heading">
+                <div class="page-header">
+                  <div class="page-header-copy">
+                    <div class="header-meta">
+                      <span>Preferences & Storage</span>
+                      <span aria-hidden="true">·</span>
+                      <span>LocalStorage only</span>
+                    </div>
+                    <h1 id="settings-heading" class="page-title">Settings</h1>
+                    <p class="page-subtitle">
+                      Adjust your weekly target, appearance, subject preferences, and data export or reset controls.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="settings-stack">
+                  <!-- Study Target & Theme -->
+                  <article class="surface-card">
+                    <h2 class="card-title" style="margin-bottom: 12px;">Goals & Appearance</h2>
+
+                    <div class="settings-row">
+                      <div class="settings-row-info">
+                        <div class="settings-row-title">Weekly study goal</div>
+                        <div class="settings-row-desc">
+                          Default is 10 hours per rolling 7-day window. Saved immediately in LocalStorage.
+                        </div>
+                      </div>
+                      <form id="settings-goal-form" class="settings-inline-form" novalidate>
+                        <label for="settings-goal-input" class="sr-only">Weekly target in hours</label>
+                        <input
+                          type="number"
+                          id="settings-goal-input"
+                          class="goal-inline-input"
+                          min="0.5"
+                          max="168"
+                          step="0.5"
+                          value="10"
+                        />
+                        <button type="submit" class="btn btn-primary btn-sm">Save goal</button>
+                      </form>
+                    </div>
+                    <div id="settings-goal-error" class="field-error" role="alert" style="margin-top: -10px; margin-bottom: 8px;"></div>
+
+                    <div class="settings-row">
+                      <div class="settings-row-info">
+                        <div class="settings-row-title">Dark theme</div>
+                        <div class="settings-row-desc">
+                          Switch between the clean light workspace and a low-glare dark workspace.
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        id="settings-theme-switch"
+                        class="switch-btn"
+                        aria-checked="false"
+                        aria-label="Enable dark theme"
+                      ></button>
+                    </div>
+                  </article>
+
+                  <!-- Subject Preferences -->
+                  <article class="surface-card">
+                    <h2 class="card-title">Active Subjects</h2>
+                    <p class="card-subtitle">
+                      Choose which subjects are highlighted for inactivity reminders in Smart Alerts. Disabling a subject never deletes its saved history.
+                    </p>
+                    <div id="settings-subjects-grid" class="subject-pref-grid"></div>
+                  </article>
+
+                  <!-- Data Management -->
+                  <article class="surface-card">
+                    <h2 class="card-title" style="margin-bottom: 12px;">Data Management</h2>
+
+                    <div class="settings-row">
+                      <div class="settings-row-info">
+                        <div class="settings-row-title">Export study records</div>
+                        <div class="settings-row-desc">
+                          Download every saved session as a spreadsheet-friendly CSV file.
+                        </div>
+                      </div>
+                      <button type="button" id="export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+                    </div>
+
+                    <div class="settings-row">
+                      <div class="settings-row-info">
+                        <div class="settings-row-title">Sample demo data</div>
+                        <div class="settings-row-desc">
+                          Load clearly fictional sessions to test analytics and revision alerts without replacing your own entries.
+                        </div>
+                      </div>
+                      <div class="data-actions-row">
+                        <button type="button" id="settings-load-demo-btn" class="btn btn-secondary btn-sm">Load demo data</button>
+                        <button type="button" id="settings-remove-demo-btn" class="btn btn-ghost btn-sm" hidden>Remove demo data</button>
+                      </div>
+                    </div>
+
+                    <div class="settings-row">
+                      <div class="settings-row-info">
+                        <div class="settings-row-title">Clear all study records</div>
+                        <div class="settings-row-desc">
+                          Permanently removes all saved sessions from this browser. This cannot be undone.
+                        </div>
+                      </div>
+                      <button type="button" id="clear-all-data-btn" class="btn btn-danger-outline btn-sm">Clear all records</button>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation (60px tall) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-list">
+        <button type="button" class="mobile-nav-item is-active" data-nav="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="mobile-nav-item" data-nav="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 6h13M8 12h13M8 18h13" />
+            <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none" />
+            <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none" />
+            <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>History</span>
+        </button>
+
+        <button type="button" class="mobile-nav-item" data-nav="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M7 16v-4M12 16V8M17 16v-6" />
+          </svg>
+          <span>Analytics</span>
+        </button>
+
+        <button type="button" class="mobile-nav-item" data-nav="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 2.5" />
+            <path d="M9 2h6M12 2v3" />
+          </svg>
+          <span>Tools</span>
+        </button>
+
+        <button type="button" class="mobile-nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== MODAL: ADD / EDIT STUDY SESSION (F1 & F3) ==================== -->
+    <div id="session-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="session-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 id="session-modal-title" class="modal-title">Add Study Session</h2>
+            <p id="session-modal-subtitle" class="modal-subtitle">Log what you studied, how long it took, and your confidence.</p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="session-modal" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="session-form" class="form-stack" novalidate>
+          <input type="hidden" id="session-id-input" />
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="session-date-input">Date *</label>
+              <input type="date" id="session-date-input" class="input-control" required />
+              <span id="err-session-date" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="session-subject-input">Subject *</label>
+              <select id="session-subject-input" class="select-control" required>
+                <option value="">Select a subject</option>
+              </select>
+              <span id="err-session-subject" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="session-topic-input">Topic *</label>
+            <input
+              type="text"
+              id="session-topic-input"
+              class="input-control"
+              placeholder="e.g. Algebra, Organic Chemistry, Mechanics"
+              maxlength="100"
+              required
+            />
+            <span id="err-session-topic" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="session-minutes-input">Minutes studied *</label>
+            <input
+              type="number"
+              id="session-minutes-input"
+              class="input-control tabular"
+              placeholder="e.g. 45"
+              min="1"
+              max="1440"
+              step="1"
+              inputmode="numeric"
+              required
+            />
+            <span class="field-hint">Enter a whole number between 1 and 1,440 minutes.</span>
+            <span id="err-session-minutes" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="confidence-group-label">Confidence rating (1–5) *</span>
+            <div class="confidence-grid" role="group" aria-labelledby="confidence-group-label">
+              <button type="button" class="conf-btn" data-confidence="1" aria-pressed="false">
+                <span class="conf-btn-num">1</span>
+                <span class="conf-btn-label">Very Low</span>
+              </button>
+              <button type="button" class="conf-btn" data-confidence="2" aria-pressed="false">
+                <span class="conf-btn-num">2</span>
+                <span class="conf-btn-label">Low</span>
+              </button>
+              <button type="button" class="conf-btn" data-confidence="3" aria-pressed="false">
+                <span class="conf-btn-num">3</span>
+                <span class="conf-btn-label">Average</span>
+              </button>
+              <button type="button" class="conf-btn" data-confidence="4" aria-pressed="false">
+                <span class="conf-btn-num">4</span>
+                <span class="conf-btn-label">Good</span>
+              </button>
+              <button type="button" class="conf-btn" data-confidence="5" aria-pressed="false">
+                <span class="conf-btn-num">5</span>
+                <span class="conf-btn-label">Excellent</span>
+              </button>
+            </div>
+            <span id="err-session-confidence" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="session-modal">Cancel</button>
+            <button type="submit" id="session-submit-btn" class="btn btn-primary">Save Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD / EDIT EXAM ==================== -->
+    <div id="exam-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exam-modal-title">
+      <div class="modal-dialog is-compact">
+        <div class="modal-header">
+          <div>
+            <h2 id="exam-modal-title" class="modal-title">Add Exam</h2>
+            <p class="modal-subtitle">Count down the days until your upcoming test.</p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="exam-modal" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="exam-form" class="form-stack" novalidate>
+          <input type="hidden" id="exam-id-input" />
+
+          <div class="field-group">
+            <label class="field-label" for="exam-name-input">Exam name *</label>
+            <input
+              type="text"
+              id="exam-name-input"
+              class="input-control"
+              placeholder="e.g. Calculus Midterm"
+              maxlength="80"
+              required
+            />
+            <span id="err-exam-name" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="exam-subject-input">Subject (optional)</label>
+            <select id="exam-subject-input" class="select-control">
+              <option value="">General / Multiple</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="exam-date-input">Exam date *</label>
+            <input type="date" id="exam-date-input" class="input-control" required />
+            <span id="err-exam-date" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="exam-modal">Cancel</button>
+            <button type="submit" id="exam-submit-btn" class="btn btn-primary">Save Exam</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRMATION DIALOG ==================== -->
+    <div id="confirm-modal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-body">
+      <div class="modal-dialog is-compact">
+        <div class="modal-header">
+          <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+          <button type="button" class="modal-close" data-close-modal="confirm-modal" aria-label="Close confirmation dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <p id="confirm-modal-body" class="confirm-body"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+          <button type="button" id="confirm-modal-accept" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

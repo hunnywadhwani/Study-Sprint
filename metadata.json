@@ -1,0 +1,6 @@
+{
+  "name": "StudySprint — Smart Study Planner",
+  "description": "Plan Smart. Study Better. Grow Every Day. A responsive, offline-ready study planner with session logging, filtering, weekly goals, analytics, smart alerts, focus timer, and exam countdowns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
